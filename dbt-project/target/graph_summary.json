@@ -1,0 +1,1 @@
+{"_invocation_id": "78de335b-e2b1-42ef-9f19-40b61a655ba6", "linked": {"0": {"name": "source.cdc_scd_project.raw.vw_booking_parsed", "type": "source", "succ": [1]}, "1": {"name": "snapshot.cdc_scd_project.BOOKING_SCD2", "type": "snapshot"}}}

@@ -1,0 +1,26 @@
+{
+  "name": "snowflake-sink-connector",
+  "config": {
+    "connector.class": "com.snowflake.kafka.connector.SnowflakeSinkConnector",
+    "tasks.max": "1",
+    "topics": "booking",
+    "snowflake.topic2table.map": "booking:BOOKING_RAW",
+    "buffer.count.records": "50",
+    "buffer.flush.time": "30",
+    "buffer.size.bytes": "5000",
+    "snowflake.url.name": "YHIOGAN-XU46941.snowflakecomputing.com",
+    "snowflake.user.name": "jaybern",
+    "snowflake.private.key": "-----BEGIN PRIVATE KEY-----",
+    "snowflake.database.name": "CDC_DEMO",
+    "snowflake.schema.name": "RAW",
+    "snowflake.role.name": "ACCOUNTADMIN",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter.schemas.enable": "false",
+    "snowflake.ingestion.method": "SNOWPIPE_STREAMING",
+    "errors.tolerance": "all",
+    "errors.log.enable": "true",
+    "errors.log.include.messages": "true"
+  }
+}

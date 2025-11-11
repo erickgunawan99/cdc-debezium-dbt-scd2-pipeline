@@ -1,0 +1,12 @@
+cd deploy-debezium-connector
+
+# Deploy Debezium Connector
+curl -X POST http://localhost:8083/connectors \
+  -H "Content-Type: application/json" \
+  -d @debezium-connector-config.json
+
+
+# Deploy Snowflake Connector  
+curl -X POST http://localhost:8083/connectors \
+  -H "Content-Type: application/json" \
+  -d @snowflake-connector-config.json

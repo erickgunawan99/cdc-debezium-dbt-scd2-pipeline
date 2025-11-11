@@ -1,0 +1,38 @@
+-- Run this in Snowflake before setting up the connector
+
+-- 1. Create database and schema
+CREATE DATABASE IF NOT EXISTS CDC_DEMO;
+CREATE SCHEMA IF NOT EXISTS CDC_DEMO.RAW;
+CREATE SCHEMA IF NOT EXISTS CDC_DEMO.SNAPSHOT;
+
+-- 2. Create raw table (Kafka connector will write here)
+USE SCHEMA CDC_DEMO.RAW;
+
+CREATE TABLE IF NOT EXISTS BOOKING_RAW (
+    RECORD_METADATA VARIANT,
+    RECORD_CONTENT VARIANT
+);
+
+-- 3. Create a view to parse the JSON data
+CREATE OR REPLACE VIEW VW_BOOKING_PARSED AS
+SELECT
+    RECORD_CONTENT:after:booking_id::INT AS booking_id,
+    RECORD_CONTENT:after:guest_name::STRING AS guest_name,
+    RECORD_CONTENT:after:guest_email::STRING AS guest_email,
+    RECORD_CONTENT:after:guest_phone::STRING AS guest_phone,
+    RECORD_CONTENT:after:property_id::INT AS property_id,
+    RECORD_CONTENT:after:property_name::STRING AS property_name,
+    RECORD_CONTENT:after:room_type::STRING AS room_type,
+    DATEADD('day', RECORD_CONTENT:after:check_in_date::INT, '1970-01-01') AS check_in_date,
+    DATEADD('day', RECORD_CONTENT:after:check_out_date::INT, '1970-01-01') AS check_out_date,
+    RECORD_CONTENT:after:number_of_guests::INT AS number_of_guests,
+    RECORD_CONTENT:after:number_of_nights::INT AS number_of_nights,
+    TO_DECIMAL(RECORD_CONTENT:after:total_amount::STRING, 10,2) AS total_amount,
+    RECORD_CONTENT:after:booking_status::STRING AS booking_status,
+    RECORD_CONTENT:after:payment_status::STRING AS payment_status,
+    RECORD_CONTENT:after:payment_method::STRING AS payment_method,
+    RECORD_CONTENT:after:special_requests::STRING AS special_requests,
+    TO_TIMESTAMP_LTZ(RECORD_CONTENT:after:booked_at::NUMBER / 1000000) AS booked_at,
+    TO_TIMESTAMP_NTZ(RECORD_CONTENT:source:ts_ms::NUMBER / 1000) AS updated_at,
+    RECORD_CONTENT:op::STRING AS operation, 
+FROM BOOKING_RAW;

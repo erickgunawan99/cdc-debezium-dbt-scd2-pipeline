@@ -1,0 +1,10 @@
+# models/sources.yml
+version: 2
+
+sources:
+  - name: raw
+    database: CDC_DEMO
+    schema: RAW
+    tables:
+      - name: vw_booking_parsed
+        description: "Parsed CDC events from Kafka"

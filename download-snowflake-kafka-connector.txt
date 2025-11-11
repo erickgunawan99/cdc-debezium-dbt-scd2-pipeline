@@ -1,0 +1,5 @@
+## from root project directory
+
+mkdir snowflake-connector
+
+curl -O https://repo1.maven.org/maven2/com/snowflake/snowflake-kafka-connector/2.1.1/snowflake-kafka-connector-2.1.1.jar

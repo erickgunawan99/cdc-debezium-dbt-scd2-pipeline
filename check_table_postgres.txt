@@ -1,0 +1,3 @@
+docker exec -it postgres-oltp psql -U postgres -d oltp_db
+
+\dt

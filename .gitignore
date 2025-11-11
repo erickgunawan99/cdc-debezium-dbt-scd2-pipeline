@@ -2,3 +2,4 @@ rsa_key.p8
 rsa_key.pub
 .dbt/
 snowflake-connector/
+logs/

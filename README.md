@@ -3,7 +3,7 @@
 
 This project implements a robust Change Data Capture (CDC) pipeline, moving transactional data from a PostgreSQL source to a Snowflake data warehouse in real-time, followed by historical tracking using dbt.
 
-Pipeline Flow
+**Pipeline Flow**
 * Data Generation: A Python script simulates live transactions by inserting record updates into a PostgreSQL database.
 
 * CDC Capture (Debezium): A Debezium connector monitors the PostgreSQL Write-Ahead Log (WAL) to capture row-level changes (Insert, Update, Delete).
@@ -14,7 +14,7 @@ Pipeline Flow
 
 * Transformation (dbt SCD Type 2): A dbt project runs Snapshots on the raw Snowflake tables to build Slowly Changing Dimension (SCD) Type 2 tables, preserving the full history of record changes over time.
 
-Infrastructure: Postgres WAL Configuration
+**Infrastructure: Postgres WAL Configuration**
 To enable CDC, PostgreSQL must be configured to log sufficient detail for Debezium to reconstruct data changes. This is handled via a custom entrypoint script (init-wal-archive.sh) that modifies the Write-Ahead Log settings:
 
 wal_level = 'logical': Required for CDC; it tells Postgres to write the necessary information to the WAL to decode row changes.
